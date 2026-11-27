@@ -1,0 +1,88 @@
+name: FORTRESS QA - Multi-Tenant Security & Reliability CI/CD
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  security-and-automation:
+    name: Security Tests, Tenant Isolation & Automation Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Environment (v20)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Monorepo Dependencies
+        run: npm ci || npm install
+
+      - name: Run Backend Unit Tests (Vitest)
+        run: npm run test:unit
+        env:
+          NODE_ENV: test
+
+      - name: Build Backend Service
+        run: npm run build -w backend
+
+      - name: Build Next.js Production UI
+        run: npm run build -w frontend
+
+      - name: Install Playwright Chromium Browsers & Dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Start Backend Engine (Daemon)
+        run: |
+          npm run dev:backend &
+          npx wait-on http://localhost:4000/health -t 30000
+
+      - name: Start Frontend UI (Daemon)
+        run: |
+          npm run start -w frontend &
+          npx wait-on http://localhost:3000 -t 30000
+
+      - name: Execute PostgreSQL RLS Tenant Isolation Tests
+        run: npm run test:isolation
+        env:
+          CI: true
+
+      - name: Execute Security Attack & Exploit Simulation Tests
+        run: npm run test:security
+        env:
+          CI: true
+
+      - name: Execute AI Security & Prompt Injection Tests
+        run: npm run test:ai
+        env:
+          CI: true
+
+      - name: Execute Reliability & Failure Recovery Tests
+        run: npm run test:reliability
+        env:
+          CI: true
+
+      - name: Execute Security Regression Test Suite
+        run: npm run test:regression
+        env:
+          CI: true
+
+      - name: Execute Full End-to-End Browser & API Test Suite
+        run: npm run test:all
+        env:
+          CI: true
+
+      - name: Archive Playwright HTML Test Report & Traces
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-security-report
+          path: playwright-report/
+          retention-days: 14

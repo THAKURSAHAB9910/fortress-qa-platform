@@ -1,0 +1,23 @@
+{
+  "name": "fortress-tests",
+  "version": "1.0.0",
+  "description": "FORTRESS QA - Playwright Security & Automation Framework",
+  "author": "Vishesh <vishesh@fortressqa.dev>",
+  "scripts": {
+    "test:all": "playwright test",
+    "test:e2e": "playwright test tests/e2e",
+    "test:api": "playwright test tests/api",
+    "test:security": "playwright test tests/security",
+    "test:isolation": "playwright test tests/security/tenant-isolation.spec.ts",
+    "test:reliability": "playwright test tests/reliability",
+    "test:ai": "playwright test tests/security/ai-security.spec.ts",
+    "test:regression": "playwright test tests/regression",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.1",
+    "@types/node": "^20.14.0",
+    "dotenv": "^16.4.5",
+    "typescript": "^5.4.5"
+  }
+}

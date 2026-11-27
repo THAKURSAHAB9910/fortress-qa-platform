@@ -1,0 +1,31 @@
+{
+  "name": "fortress-qa-platform",
+  "version": "1.0.0",
+  "description": "FORTRESS QA — Multi-Tenant Security & Reliability Testing Platform",
+  "author": "Vishesh <vishesh@fortressqa.dev>",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend",
+    "tests"
+  ],
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c green,blue \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "test:unit": "npm run test -w backend",
+    "test:e2e": "npm run test:e2e -w tests",
+    "test:api": "npm run test:api -w tests",
+    "test:security": "npm run test:security -w tests",
+    "test:isolation": "npm run test:isolation -w tests",
+    "test:reliability": "npm run test:reliability -w tests",
+    "test:ai": "npm run test:ai -w tests",
+    "test:all": "npm run test:all -w tests",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:seed": "npm run db:seed -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
