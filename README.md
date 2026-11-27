@@ -1,10 +1,14 @@
 # FORTRESS QA — Multi-Tenant Security & Reliability Testing Platform
 
-[![CI/CD Pipeline](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue?logo=github-actions)](.github/workflows/ci.yml)
-[![Tests Passing](https://img.shields.io/badge/Tests-65%2F65%20Passed%20(100%25)-emerald?logo=checkmarx)](tests/)
-[![Security Engine](https://img.shields.io/badge/Database%20Security-PostgreSQL%20RLS-purple?logo=postgresql)](backend/src/db/schema.sql)
-[![Automation](https://img.shields.io/badge/Test%20Framework-Playwright%20%2B%20Vitest-orange?logo=playwright)](tests/)
-[![Author](https://img.shields.io/badge/Architect-Vishesh-sky?logo=github)](https://github.com/thakursahab9910)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://express-jasper-q95p60v.tmp.now)
+[![GitHub Repository](https://img.shields.io/badge/Repository-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/THAKURSAHAB9910/fortress-qa-platform)
+[![CI/CD Pipeline](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue?style=for-the-badge&logo=github-actions)](.github/workflows/ci.yml)
+[![Tests Passing](https://img.shields.io/badge/Tests-65%2F65%20Passed%20(100%25)-emerald?style=for-the-badge&logo=checkmarx)](tests/)
+[![Security Engine](https://img.shields.io/badge/Database%20Security-PostgreSQL%20RLS-purple?style=for-the-badge&logo=postgresql)](backend/src/db/schema.sql)
+[![Architect](https://img.shields.io/badge/Architect-Vishesh-sky?style=for-the-badge&logo=github)](https://github.com/THAKURSAHAB9910)
+
+> 🚀 **Live Production Application:** [https://express-jasper-q95p60v.tmp.now](https://express-jasper-q95p60v.tmp.now)  
+> 🔑 **Claim Deployment to Vercel (`vishesh9910`):** [Claim on Vercel](https://vercel.com/claim-deployment?code=63fcccfa-9383-480d-a759-c96377dbbf1a)
 
 An enterprise-grade, simulated multi-tenant financial SaaS application engineered to demonstrate automated verification of **authentication**, **authorization**, **PostgreSQL Row-Level Security (RLS)**, **cross-tenant data leakage prevention**, **application reliability**, and **automated security regression testing**.
 

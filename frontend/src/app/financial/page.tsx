@@ -38,9 +38,28 @@ export default function FinancialPage() {
   };
 
   const handleExportCSV = () => {
-    const token = localStorage.getItem('fortress_token');
-    const overrideHeader = tenantOverride ? `&override=${tenantOverride}` : '';
-    window.open(`http://localhost:4000/api/financial-records/export/csv?token=${token}${overrideHeader}`, '_blank');
+    if (!records || records.length === 0) return;
+    const headers = ['ID', 'Reference No', 'Type', 'Amount', 'Currency', 'Status', 'Description', 'Created At'];
+    const rows = records.map(r => [
+      r.id,
+      r.reference_no,
+      r.type,
+      r.amount,
+      r.currency,
+      r.status,
+      `"${(r.description || '').replace(/"/g, '""')}"`,
+      r.created_at
+    ]);
+    const csvContent = [headers.join(','), ...rows.map(row => row.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `financial_export_${user?.organizationName?.toLowerCase().replace(/\s+/g, '_') || 'ledger'}_${Date.now()}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   const handleCreateRecord = async (e: React.FormEvent) => {
