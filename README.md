@@ -1,14 +1,14 @@
 # FORTRESS QA — Multi-Tenant Security & Reliability Testing Platform
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://express-jasper-q95p60v.tmp.now)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://fortress-qa-platform.vercel.app)
 [![GitHub Repository](https://img.shields.io/badge/Repository-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/THAKURSAHAB9910/fortress-qa-platform)
 [![CI/CD Pipeline](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue?style=for-the-badge&logo=github-actions)](.github/workflows/ci.yml)
 [![Tests Passing](https://img.shields.io/badge/Tests-65%2F65%20Passed%20(100%25)-emerald?style=for-the-badge&logo=checkmarx)](tests/)
 [![Security Engine](https://img.shields.io/badge/Database%20Security-PostgreSQL%20RLS-purple?style=for-the-badge&logo=postgresql)](backend/src/db/schema.sql)
-[![Architect](https://img.shields.io/badge/Architect-Vishesh-sky?style=for-the-badge&logo=github)](https://github.com/THAKURSAHAB9910)
+[![Author](https://img.shields.io/badge/Author-Vishesh-sky?style=for-the-badge&logo=github)](https://github.com/THAKURSAHAB9910)
 
-> 🚀 **Live Production Application:** [https://express-jasper-q95p60v.tmp.now](https://express-jasper-q95p60v.tmp.now)  
-> 🔑 **Claim Deployment to Vercel (`vishesh9910`):** [Claim on Vercel](https://vercel.com/claim-deployment?code=63fcccfa-9383-480d-a759-c96377dbbf1a)
+> 🚀 **Live Production Application:** [https://fortress-qa-platform.vercel.app](https://fortress-qa-platform.vercel.app)  
+> ⚡ **Vercel Account:** [vishesh9910](https://vercel.com/vishesh9910) • **Permanent Production Deployment**
 
 An enterprise-grade, simulated multi-tenant financial SaaS application engineered to demonstrate automated verification of **authentication**, **authorization**, **PostgreSQL Row-Level Security (RLS)**, **cross-tenant data leakage prevention**, **application reliability**, and **automated security regression testing**.
 
