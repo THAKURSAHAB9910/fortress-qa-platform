@@ -10,7 +10,22 @@ jobs:
   security-and-automation:
     name: Security Tests, Tenant Isolation & Automation Verification
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: fortress_qa
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Checkout Repository
@@ -30,54 +45,69 @@ jobs:
         env:
           NODE_ENV: test
 
-      - name: Build Backend Service
-        run: npm run build -w backend
+      - name: Build Backend & Frontend
+        run: |
+          npm run build -w backend
+          npm run build -w frontend
 
-      - name: Build Next.js Production UI
-        run: npm run build -w frontend
+      - name: Migrate & Seed PostgreSQL Database
+        run: npm run db:seed
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/fortress_qa
 
-      - name: Install Playwright Chromium Browsers & Dependencies
+      - name: Install Playwright Chromium & System Dependencies
         run: npx playwright install --with-deps chromium
 
-      - name: Start Backend Engine (Daemon)
+      - name: Start Backend Service
         run: |
-          npm run dev:backend &
-          npx wait-on http://localhost:4000/health -t 30000
+          npx tsx backend/src/index.ts &
+          npx --yes wait-on http://localhost:4000/health -t 30000
+        env:
+          PORT: 4000
+          NODE_ENV: test
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/fortress_qa
+          JWT_SECRET: super-secret-test-key-32-chars-long!
+          REFRESH_SECRET: super-refresh-secret-test-key-32!
 
-      - name: Start Frontend UI (Daemon)
+      - name: Start Frontend Service
         run: |
-          npm run start -w frontend &
-          npx wait-on http://localhost:3000 -t 30000
+          npx --yes serve -s frontend/out -l 3000 &
+          npx --yes wait-on http://localhost:3000 -t 30000
 
       - name: Execute PostgreSQL RLS Tenant Isolation Tests
         run: npm run test:isolation
         env:
           CI: true
+          BASE_URL: http://localhost:3000
+          API_URL: http://localhost:4000/api
 
       - name: Execute Security Attack & Exploit Simulation Tests
         run: npm run test:security
         env:
           CI: true
+          BASE_URL: http://localhost:3000
+          API_URL: http://localhost:4000/api
 
       - name: Execute AI Security & Prompt Injection Tests
         run: npm run test:ai
         env:
           CI: true
+          BASE_URL: http://localhost:3000
+          API_URL: http://localhost:4000/api
 
       - name: Execute Reliability & Failure Recovery Tests
         run: npm run test:reliability
         env:
           CI: true
-
-      - name: Execute Security Regression Test Suite
-        run: npm run test:regression
-        env:
-          CI: true
+          BASE_URL: http://localhost:3000
+          API_URL: http://localhost:4000/api
 
       - name: Execute Full End-to-End Browser & API Test Suite
         run: npm run test:all
         env:
           CI: true
+          BASE_URL: http://localhost:3000
+          API_URL: http://localhost:4000/api
 
       - name: Archive Playwright HTML Test Report & Traces
         uses: actions/upload-artifact@v4

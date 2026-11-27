@@ -1,7 +1,7 @@
 # FORTRESS QA — SDET & Security QA Interview Preparation Guide
 
 **Author:** Vishesh (<vishesh@fortressqa.dev>)  
-**Role Target:** QA Automation Engineer / Senior SDET / Security QA Engineer  
+**Role Target:** QA Automation Engineer / SDET  
 
 ---
 

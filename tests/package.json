@@ -5,13 +5,13 @@
   "author": "Vishesh <vishesh@fortressqa.dev>",
   "scripts": {
     "test:all": "playwright test",
-    "test:e2e": "playwright test tests/e2e",
-    "test:api": "playwright test tests/api",
-    "test:security": "playwright test tests/security",
-    "test:isolation": "playwright test tests/security/tenant-isolation.spec.ts",
-    "test:reliability": "playwright test tests/reliability",
-    "test:ai": "playwright test tests/security/ai-security.spec.ts",
-    "test:regression": "playwright test tests/regression",
+    "test:e2e": "playwright test e2e",
+    "test:api": "playwright test api",
+    "test:security": "playwright test security/idor.spec.ts security/rbac-security.spec.ts",
+    "test:isolation": "playwright test security/tenant-isolation.spec.ts",
+    "test:reliability": "playwright test reliability/reliability.spec.ts",
+    "test:ai": "playwright test security/ai-security.spec.ts",
+    "test:regression": "playwright test regression/security-regression.spec.ts",
     "report": "playwright show-report"
   },
   "devDependencies": {

@@ -12,7 +12,7 @@
 
 An enterprise-grade, simulated multi-tenant financial SaaS application engineered to demonstrate automated verification of **authentication**, **authorization**, **PostgreSQL Row-Level Security (RLS)**, **cross-tenant data leakage prevention**, **application reliability**, and **automated security regression testing**.
 
-Designed and built by **Vishesh** as a portfolio project for **QA Automation Engineer / Senior SDET** positions.
+Designed and built by **Vishesh** as a portfolio project for **QA Automation Engineer / SDET** positions.
 
 ---
 
@@ -20,31 +20,31 @@ Designed and built by **Vishesh** as a portfolio project for **QA Automation Eng
 
 ```mermaid
 graph TD
-    User["Security QA / Automated Playwright Suite"]
+    User["QA Automated Playwright Suite"]
     UI["Next.js 14 Frontend UI (Port 3000)"]
-    API["Fastify TypeScript REST Backend (Port 4000)"]
+    API["Fastify TypeScript Backend (Port 4000)"]
     
-    subgraph "Fastify Defense Layer"
-        JWTAuth["JWT Authentication Guard & Token Blacklist"]
-        TenantResolver["Tenant Context Resolver (JWT & Override)"]
-        RBAC["Role-Based Access Control Middleware"]
+    subgraph Fastify_Defense_Layer ["Fastify Security Middleware"]
+        JWTAuth["JWT Authentication Guard"]
+        TenantResolver["Tenant Context Resolver"]
+        RBAC["Role-Based Access Control"]
     end
     
-    subgraph "PostgreSQL Row-Level Security (RLS)"
-        TenantContext["withTenantContext() (Local Transaction Scope)"]
+    subgraph PostgreSQL_Security ["PostgreSQL Row-Level Security"]
+        TenantContext["withTenantContext Transaction Scope"]
         RLSPolicy["FORCE ROW LEVEL SECURITY Policies"]
-        Database[("PostgreSQL 16 Engine / PGlite WASM")]
+        Database[("PostgreSQL 16 Database Engine")]
     end
 
-    User -->|UI Automation (Chromium)| UI
-    User -->|APIRequestContext Automation| API
-    UI -->|Bearer JWT Authenticated Fetch| API
+    User -->|"UI Browser Tests"| UI
+    User -->|"API REST Tests"| API
+    UI -->|"JWT Authenticated Requests"| API
     
     API --> JWTAuth
     JWTAuth --> TenantResolver
     TenantResolver --> RBAC
     RBAC --> TenantContext
-    TenantContext -->|SET LOCAL app.current_tenant_id| RLSPolicy
+    TenantContext -->|"SET LOCAL app.current_tenant_id"| RLSPolicy
     RLSPolicy --> Database
 ```
 
@@ -269,17 +269,18 @@ d:\fort\
 
 ---
 
-## 📌 Known Limitations & Future Improvements
+## 📌 Future Improvements
 
-1. **AI Security Defense:** Current prompt injection defense utilizes regex-based heuristic filtering paired with PostgreSQL RLS isolation. While the database layer guarantees zero cross-tenant data leakage, future improvements will incorporate an external LLM guardrail service (e.g. Llama Guard / NeMo Guardrails) for semantic adversarial classification.
-2. **Distributed Tracing:** Currently logs client IP and request ID. Future iterations can integrate OpenTelemetry distributed tracing across Fastify microservices.
-3. **Database Scalability:** Dual-mode supports PGlite for self-contained zero-config execution and native PostgreSQL for enterprise clusters with read replicas.
+1. **Visual Regression Testing**: Add automated visual snapshot comparisons (`toHaveScreenshot()`) with Playwright to catch accidental UI regressions across themes.
+2. **Cross-Browser Test Matrix**: Expand CI test runs across WebKit (Safari) and Firefox in addition to Chromium.
+3. **Performance & Concurrency Checks**: Incorporate k6 load testing scripts to benchmark tenant isolation under high concurrent traffic.
+4. **Mock Service Worker (MSW)**: Integrate MSW for deterministic offline network simulation and edge-case failure testing.
 
 ---
 
 ## 👨‍💻 Author
 
 **Vishesh**  
-*Senior SDET & Security QA Architect*  
+*QA Automation Engineer / SDET*  
 Email: [vishesh@fortressqa.dev](mailto:vishesh@fortressqa.dev)  
 GitHub: [https://github.com/thakursahab9910](https://github.com/thakursahab9910)

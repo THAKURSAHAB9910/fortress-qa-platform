@@ -79,7 +79,7 @@ export default function LoginPage() {
         </div>
 
         <div className="text-xs text-slate-500">
-          Designed & Architected by <span className="text-slate-300 font-semibold">Vishesh</span> • Senior SDET Portfolio
+          Designed & Built by <span className="text-slate-300 font-semibold">Vishesh</span> • QA Automation Engineer / SDET Portfolio
         </div>
       </div>
 

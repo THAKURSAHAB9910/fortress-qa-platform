@@ -1,7 +1,7 @@
 # FORTRESS QA — System Architecture & Multi-Tenant Isolation Blueprint
 
 **Author:** Vishesh (<vishesh@fortressqa.dev>)  
-**Role:** Senior SDET / Security QA Architect  
+**Role:** QA Automation Engineer / SDET  
 **Platform Version:** 1.0.0  
 
 ---
