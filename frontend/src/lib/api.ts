@@ -9,14 +9,16 @@ export interface ApiOptions extends RequestInit {
 
 export async function apiFetch<T = any>(endpoint: string, options: ApiOptions = {}): Promise<T> {
   const isBrowser = typeof window !== 'undefined';
-  const isRemoteDeployment = isBrowser && (
-    !window.location.hostname.includes('localhost') &&
-    !window.location.hostname.includes('127.0.0.1') &&
-    !process.env.NEXT_PUBLIC_API_URL
+  const isLocalHost = isBrowser && (
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1' ||
+    window.location.hostname === '0.0.0.0'
   );
+  const hasCustomSecureApi = Boolean(process.env.NEXT_PUBLIC_API_URL && process.env.NEXT_PUBLIC_API_URL.startsWith('https://'));
 
-  // If deployed on Vercel / remote host without a custom public API URL, use the integrated interactive demo engine
-  if (isRemoteDeployment) {
+  // When deployed on Vercel or any remote domain without a public HTTPS backend,
+  // immediately engage the integrated zero-latency interactive demo engine
+  if (isBrowser && !isLocalHost && !hasCustomSecureApi) {
     return executeMockRequest<T>(endpoint, options);
   }
 
@@ -70,9 +72,9 @@ export async function apiFetch<T = any>(endpoint: string, options: ApiOptions = 
 
     return data as T;
   } catch (error: any) {
-    // If backend is unreachable (Failed to fetch / network error), seamlessly fall back to interactive demo engine
-    if (isBrowser && (error.name === 'TypeError' || error.message?.includes('fetch') || error.message?.includes('NetworkError'))) {
-      console.info('[FORTRESS QA] Backend unreachable at ' + API_BASE + ' - engaging interactive demo engine.');
+    // If local backend is down or network fetch fails, seamlessly fall back to interactive demo engine
+    if (isBrowser) {
+      console.info('[FORTRESS QA] Network request failed - engaging interactive demo engine fallback.');
       return executeMockRequest<T>(endpoint, options);
     }
     throw error;

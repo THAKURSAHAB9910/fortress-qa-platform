@@ -407,7 +407,11 @@ export async function executeMockRequest<T = any>(
       throw err;
     }
 
-    const dummyToken = `demo_jwt_${Buffer.from(JSON.stringify(matched.user)).toString('base64')}`;
+    const userStr = JSON.stringify(matched.user);
+    const b64 = typeof btoa !== 'undefined'
+      ? btoa(encodeURIComponent(userStr).replace(/%([0-9A-F]{2})/g, (_, p1) => String.fromCharCode(parseInt(p1, 16))))
+      : 'demo_token';
+    const dummyToken = `demo_jwt_${b64}`;
     return {
       accessToken: dummyToken,
       refreshToken: `demo_refresh_${Date.now()}`,
