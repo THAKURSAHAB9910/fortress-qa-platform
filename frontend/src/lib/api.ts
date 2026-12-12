@@ -40,37 +40,12 @@ export async function apiFetch<T = any>(endpoint: string, options: ApiOptions = 
     url += `?${query}`;
   }
 
+  let response: Response;
   try {
-    const response = await fetch(url, {
+    response = await fetch(url, {
       ...options,
       headers,
     });
-
-    if (response.status === 401 && isBrowser) {
-      if (!window.location.pathname.includes('/login')) {
-        localStorage.removeItem('fortress_token');
-        localStorage.removeItem('fortress_user');
-        window.location.href = '/login?expired=1';
-      }
-    }
-
-    const contentType = response.headers.get('content-type');
-    let data: any;
-    if (contentType && contentType.includes('application/json')) {
-      data = await response.json();
-    } else {
-      data = await response.text();
-    }
-
-    if (!response.ok) {
-      const errorMessage = data?.message || data?.error || `Request failed with status ${response.status}`;
-      const err = new Error(errorMessage) as any;
-      err.status = response.status;
-      err.data = data;
-      throw err;
-    }
-
-    return data as T;
   } catch (error: any) {
     // If local backend is down or network fetch fails, seamlessly fall back to interactive demo engine
     if (isBrowser) {
@@ -79,4 +54,30 @@ export async function apiFetch<T = any>(endpoint: string, options: ApiOptions = 
     }
     throw error;
   }
+
+  if (response.status === 401 && isBrowser) {
+    if (!window.location.pathname.includes('/login')) {
+      localStorage.removeItem('fortress_token');
+      localStorage.removeItem('fortress_user');
+      window.location.href = '/login?expired=1';
+    }
+  }
+
+  const contentType = response.headers.get('content-type');
+  let data: any;
+  if (contentType && contentType.includes('application/json')) {
+    data = await response.json();
+  } else {
+    data = await response.text();
+  }
+
+  if (!response.ok) {
+    const errorMessage = data?.message || data?.error || `Request failed with status ${response.status}`;
+    const err = new Error(errorMessage) as any;
+    err.status = response.status;
+    err.data = data;
+    throw err;
+  }
+
+  return data as T;
 }
