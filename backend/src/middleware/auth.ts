@@ -1,4 +1,5 @@
 import { FastifyReply, FastifyRequest } from 'fastify';
+import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
 import { config } from '../config/index.js';
 import { UserPayload } from '../types/index.js';
@@ -7,7 +8,7 @@ import { UserPayload } from '../types/index.js';
 export const tokenBlacklist = new Set<string>();
 
 export function generateAccessToken(payload: UserPayload): string {
-  return jwt.sign(payload, config.jwtSecret, { expiresIn: config.jwtExpiresIn as any });
+  return jwt.sign({ ...payload, jti: crypto.randomUUID() }, config.jwtSecret, { expiresIn: config.jwtExpiresIn as any });
 }
 
 export function generateRefreshToken(payload: UserPayload): string {
