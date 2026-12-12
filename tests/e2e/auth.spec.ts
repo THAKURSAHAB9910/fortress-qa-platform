@@ -8,7 +8,7 @@ test.describe('End-to-End Authentication & User Experience', () => {
     await loginPage.clickQuickLogin('apexAdmin');
 
     // Verify redirected to dashboard
-    await page.waitForURL('**/dashboard');
+    await page.waitForURL(/\/dashboard\/?/);
     expect(await dashboardPage.getActiveTenantName()).toContain('Apex Capital Management');
     expect(await dashboardPage.getUserFullName()).toContain('Alice Apex');
     expect((await dashboardPage.getUserRoleBadge()).toLowerCase()).toContain('org admin');
@@ -30,7 +30,7 @@ test.describe('End-to-End Authentication & User Experience', () => {
     await loginPage.goto();
     await loginPage.clickQuickLogin('beaconAdmin');
 
-    await page.waitForURL('**/dashboard');
+    await page.waitForURL(/\/dashboard\/?/);
     expect(await dashboardPage.getActiveTenantName()).toContain('Beacon Global Ventures');
     expect(await dashboardPage.getUserFullName()).toContain('Bob Beacon');
   });
