@@ -71,7 +71,7 @@ jobs:
 
       - name: Start Frontend Service
         run: |
-          npx --yes serve -s frontend/out -l 3000 &
+          npx --yes serve frontend/out -l 3000 &
           npx --yes wait-on http://localhost:3000 -t 30000
 
       - name: Execute PostgreSQL RLS Tenant Isolation Tests
